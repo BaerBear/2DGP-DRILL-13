@@ -102,6 +102,7 @@ class Boy:
         self.face_dir = 1
         self.xdir, self.ydir = 0, 0
         self.image = load_image('animation_sheet.png')
+        self.count = 0
 
         self.IDLE = Idle(self)
         self.RUN = Run(self)
@@ -146,10 +147,12 @@ class Boy:
         self.state_machine.draw()
         sx = self.x - common.court.window_left
         sy = self.y - common.court.window_bottom
+        self.font.draw(sx - 60, sy + 50, f'Ball: {self.count}', (255, 255, 0))
 
     # fill here
     def get_bb(self):
         return self.x - 20, self.y - 50, self.x + 20, self.y + 50
 
     def handle_collision(self, group, other):
-        pass
+        if group == "공과 소년":
+            self.count += 1

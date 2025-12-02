@@ -2,6 +2,8 @@ import common
 from pico2d import *
 import random
 
+import game_world
+
 
 class Ball:
     image = None
@@ -25,4 +27,5 @@ class Ball:
         pass
 
     def handle_collision(self, other, group):
-        pass
+        if group == "공과 소년":
+            game_world.remove_object(self)

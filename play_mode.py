@@ -30,13 +30,14 @@ def init():
     game_world.add_object(common.court, 0)
 
     common.ball = [Ball() for _ in range(100)]
-    for ball in common.ball:
-        game_world.add_object(ball, 0)
+    game_world.add_object(common.ball, 1)
 
     common.boy = Boy()
     game_world.add_object(common.boy, 1)
 
-    add_collision_pair("공과 소년", common.boy, common.ball)
+    game_world.add_collision_pair("공과 소년", common.boy, None)
+    for ball in common.ball:
+        game_world.add_collision_pair("공과 소년", None, ball)
 
 
 def finish():
