@@ -10,9 +10,11 @@ class Ball:
         self.y = random.randint(50, common.court.h - 1 - 50)
         if Ball.image is None:
             Ball.image = load_image('ball21x21.png')
+            self.hw = Ball.image.w // 2
+            self.hh = Ball.image.h // 2
 
     def draw(self):
         self.image.draw(self.x, self.y)
 
     def get_bb(self):
-        pass
+        return self.x - self.hw, self.y - self.hh, self.x + self.hw, self.y + self.hh
