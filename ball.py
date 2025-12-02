@@ -11,3 +11,8 @@ def Ball:
         if image is None:
             Ball.image = load_image('ball21x21.png')
 
+    def draw(self):
+        pass
+
+    def get_bb(self):
+        pass
