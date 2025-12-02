@@ -12,7 +12,7 @@ def Ball:
             Ball.image = load_image('ball21x21.png')
 
     def draw(self):
-        pass
+        self.image.draw(self.x, self.y)
 
     def get_bb(self):
         pass
