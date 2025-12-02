@@ -10,7 +10,8 @@ class Ball:
     def __init__(self):
         self.x = random.randint(50, common.court.w - 1 - 50)
         self.y = random.randint(50, common.court.h - 1 - 50)
-        if Ball.image is None:
+        self.hw, self.hh = 0, 0
+        if Ball.image == None:
             Ball.image = load_image('ball21x21.png')
             self.hw = Ball.image.w // 2
             self.hh = Ball.image.h // 2
@@ -26,6 +27,6 @@ class Ball:
     def update(self):
         pass
 
-    def handle_collision(self, other, group):
+    def handle_collision(self, group, other):
         if group == "공과 소년":
             game_world.remove_object(self)
