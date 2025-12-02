@@ -14,7 +14,12 @@ class Ball:
             self.hh = Ball.image.h // 2
 
     def draw(self):
-        self.image.draw(self.x, self.y)
+        sx = self.x - common.court.window_left
+        sy = self.y - common.court.window_bottom
+        self.image.draw(sx, sy)
 
     def get_bb(self):
         return self.x - self.hw, self.y - self.hh, self.x + self.hw, self.y + self.hh
+
+    def update(self):
+        pass
