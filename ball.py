@@ -3,12 +3,12 @@ from pico2d import *
 import random
 
 
-def Ball:
+class Ball:
     image = None
     def __init__(self):
         self.x = random.randint(50, common.court.w - 1 - 50)
         self.y = random.randint(50, common.court.h - 1 - 50)
-        if image is None:
+        if Ball.image is None:
             Ball.image = load_image('ball21x21.png')
 
     def draw(self):
