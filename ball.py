@@ -23,3 +23,6 @@ class Ball:
 
     def update(self):
         pass
+
+    def handle_collision(self, other, group):
+        pass
